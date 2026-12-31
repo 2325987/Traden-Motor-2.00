@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear enlace de pago | TradenMotor</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;padding:32px 16px;background:#f4f6f2;color:#15232a;font:16px Arial,sans-serif}.panel{max-width:760px;margin:auto;padding:30px;background:#fff;border:1px solid #dfe5df;border-radius:18px;box-shadow:0 12px 40px #10201812}h1{margin-top:0;font-size:30px}.lead,.note{color:#536267;line-height:1.55}.note{padding:14px;background:#eff5e7;border-radius:10px;font-size:14px}form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{display:block;font-size:13px;font-weight:bold}label.full{grid-column:1/-1}input,select{width:100%;margin-top:6px;padding:12px;border:1px solid #bac5c1;border-radius:8px;font:16px Arial}button{padding:13px 18px;border:0;border-radius:8px;background:#c0f655;color:#15232a;font-weight:bold;font-size:15px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.actions,.result{grid-column:1/-1}.actions{display:flex;align-items:center;gap:12px}.status{min-height:1.5em;color:#40534a;font-size:14px}.result{padding:16px;border:1px solid #dfe5df;border-radius:10px;overflow-wrap:anywhere}.result a{color:#145c28}.result[hidden]{display:none}.token{margin-bottom:20px}.small{font-size:12px;color:#667579}@media(max-width:600px){form{grid-template-columns:1fr}label.full,.actions,.result{grid-column:1}.panel{padding:22px 18px}}
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>Crear enlace de pago</h1>
+    <p class="lead">Use esta página privada después de aprobar el monto de una cotización. El cliente ingresará su tarjeta únicamente en el checkout hospedado de Tilopay.</p>
+    <p class="note">No escriba ni solicite números de tarjeta o códigos de seguridad aquí. Los datos de facturación se envían a Tilopay para generar el enlace y no se guardan en este backend.</p>
+    <label class="token">Clave administrativa
+      <input id="admin-token" type="password" autocomplete="off" minlength="32" required>
+    </label>
+    <form id="payment-form">
+      <label>Monto cotizado en CRC
+        <input name="amount" type="number" min="0.01" max="999999999.99" step="0.01" required>
+      </label>
+      <label>Correo del cliente
+        <input name="email" type="email" maxlength="254" autocomplete="email" required>
+      </label>
+      <label>Nombre
+        <input name="firstName" maxlength="80" autocomplete="given-name" required>
+      </label>
+      <label>Apellidos
+        <input name="lastName" maxlength="100" autocomplete="family-name" required>
+      </label>
+      <label class="full">Dirección
+        <input name="address" maxlength="200" autocomplete="address-line1" required>
+      </label>
+      <label class="full">Dirección adicional (opcional)
+        <input name="address2" maxlength="200" autocomplete="address-line2">
+      </label>
+      <label>Cantón
+        <input name="city" maxlength="80" autocomplete="address-level2" required>
+      </label>
+      <label>Provincia
+        <select name="state" autocomplete="address-level1" required>
+          <option value="">Seleccione</option>
+          <option value="CR-SJ">San José</option>
+          <option value="CR-AL">Alajuela</option>
+          <option value="CR-C">Cartago</option>
+          <option value="CR-H">Heredia</option>
+          <option value="CR-G">Guanacaste</option>
+          <option value="CR-P">Puntarenas</option>
+          <option value="CR-L">Limón</option>
+        </select>
+      </label>
+      <label>Código postal (5 dígitos)
+        <input name="postalCode" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required>
+      </label>
+      <label>Teléfono
+        <input name="phone" type="tel" maxlength="30" autocomplete="tel" required>
+      </label>
+      <div class="actions">
+        <button id="submit-button" type="submit">Generar enlace seguro</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <div id="result" class="result" hidden>
+        <strong>Enlace listo para enviar</strong>
+        <p>Orden: <span id="order-number"></span> · Total: ₡<span id="amount"></span></p>
+        <p><a id="checkout-link" target="_blank" rel="noopener noreferrer"></a></p>
+        <button id="copy-button" type="button">Copiar enlace</button>
+      </div>
+    </form>
+    <p class="small">El resultado de pago se verifica consultando a Tilopay; no confíe únicamente en la pantalla de retorno del navegador.</p>
+  </main>
+  <script>
+    const tokenInput = document.querySelector('#admin-token');
+    const form = document.querySelector('#payment-form');
+    const status = document.querySelector('#status');
+    const result = document.querySelector('#result');
+    const submitButton = document.querySelector('#submit-button');
+    const checkoutLink = document.querySelector('#checkout-link');
+    let activeCheckoutUrl = '';
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      status.textContent = '';
+      result.hidden = true;
+      if (tokenInput.value.length < 32) {
+        status.textContent = 'Ingrese la clave administrativa configurada en backend/.env.';
+        tokenInput.focus();
+        return;
+      }
+
+      submitButton.disabled = true;
+      status.textContent = 'Solicitando enlace a Tilopay...';
+      const details = Object.fromEntries(new FormData(form).entries());
+      try {
+        const response = await fetch('/api/payment-links', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${tokenInput.value}`
+          },
+          body: JSON.stringify(details)
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || 'No se pudo generar el enlace.');
+        }
+        activeCheckoutUrl = data.checkoutUrl;
+        document.querySelector('#order-number').textContent = data.orderNumber;
+        document.querySelector('#amount').textContent = Number(data.amount).toLocaleString('es-CR', { minimumFractionDigits: 2 });
+        checkoutLink.href = activeCheckoutUrl;
+        checkoutLink.textContent = activeCheckoutUrl;
+        result.hidden = false;
+        status.textContent = 'Enlace creado. Envíelo únicamente al cliente de esta cotización.';
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : 'No se pudo generar el enlace.';
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    document.querySelector('#copy-button').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(activeCheckoutUrl);
+        status.textContent = 'Enlace copiado.';
+      } catch {
+        status.textContent = 'No se pudo copiar automáticamente. Seleccione y copie el enlace mostrado.';
+      }
+    });
+  </script>
+</body>
+</html>

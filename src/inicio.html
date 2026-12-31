@@ -1,0 +1,214 @@
+@if(paginaActual()==='configuracion'){
+<header class="configuration-header">
+<a class="logo" href="#motores" (click)="volverAlCatalogo()"><i></i>TradenMotor <small>2.00</small></a>
+<button type="button" class="configuration-back" (click)="volverAlCatalogo()">← Volver al catálogo</button>
+</header>
+<main class="configuration-page">
+<section class="configuration-hero">
+<span class="configuration-eyebrow">CENTURION · CREMALLERA</span>
+<h1>Motor de Cremallera Centurion</h1>
+<p>Manuales, videos y configuración para motores Centurion de cremallera.</p>
+</section>
+<section class="configuration-content" aria-labelledby="configuration-resources-title">
+<h2 id="configuration-resources-title">Manuales, videos y configuración</h2>
+<p class="configuration-intro">Consulte la documentación oficial correspondiente a la versión exacta de su equipo.</p>
+<div class="configuration-resource-grid">
+<article class="configuration-resource">
+<span class="configuration-resource-type">MANUALES</span>
+<h3>Manuales del fabricante</h3>
+<p>Busque el manual de instalación y la guía de usuario del motor Centurion en la biblioteca del fabricante.</p>
+<a href="https://www.centsys.co.za/documentation/" target="_blank" rel="noopener noreferrer">Abrir biblioteca oficial <span aria-hidden="true">↗</span></a>
+@if(modeloConfiguracion()==='D10 Turbo Smart'){
+<a href="manuales/guia-visual-d10-turbo-smart-plus.pdf" target="_blank" rel="noopener noreferrer">Abrir guía visual D10 Turbo SMART+ (PDF) <span aria-hidden="true">↗</span></a>
+}
+</article>
+<article class="configuration-resource">
+<span class="configuration-resource-type">VIDEOS</span>
+<h3>Videos de Centurion</h3>
+<p>Vea demostraciones y material de soporte publicado por el fabricante.</p>
+<a href="https://www.youtube.com/@CenturionSystems/videos" target="_blank" rel="noopener noreferrer">Ver videos oficiales <span aria-hidden="true">↗</span></a>
+</article>
+<article class="configuration-resource">
+<span class="configuration-resource-type">CONFIGURACIÓN</span>
+<h3>Guías y soporte técnico</h3>
+<p>Consulte artículos de instalación, configuración y solución de problemas.</p>
+<a href="https://support.centsys.co.za/portal/en/kb/centsys-technical-support" target="_blank" rel="noopener noreferrer">Abrir centro de soporte <span aria-hidden="true">↗</span></a>
+</article>
+</div>
+<article class="configuration-initial-card" aria-labelledby="initial-configuration-title">
+<span class="configuration-resource-type">PUESTA EN MARCHA</span>
+<h3 id="initial-configuration-title">Configuración inicial</h3>
+<p class="configuration-initial-intro">Seleccione el modelo Centurion para consultar los puntos iniciales y su documentación.</p>
+<div class="configuration-model-picker">
+<label for="configuration-model">Modelo Centurion
+<select id="configuration-model" (change)="cambiarModeloConfiguracion($event)">
+@for(modelo of modelosCenturion;track modelo){<option [value]="modelo" [selected]="modelo===modeloConfiguracion()">{{modelo}}</option>}
+</select>
+</label>
+<a href="https://www.centsys.co.za/documentation/" target="_blank" rel="noopener noreferrer">Buscar manual oficial de {{modeloConfiguracion()}} <span aria-hidden="true">↗</span></a>
+</div>
+<p class="configuration-model-note">Los pasos y valores exactos dependen del modelo y su versión. Use el manual oficial de {{modeloConfiguracion()}} antes de realizar ajustes.</p>
+<ol class="configuration-initial-list">
+@for(item of configuracionInicial;track item.titulo;let i=$index){
+<li><span class="configuration-initial-number">{{i+1}}</span><div class="configuration-initial-copy"><div class="configuration-initial-summary"><h4>{{item.titulo}}</h4><p>{{item.detalle}}</p>
+@if(modeloConfiguracion()==='D10 Turbo Smart'){
+<a class="configuration-guide-link" [href]="'manuales/guia-visual-d10-turbo-smart-plus.pdf#page=' + item.paginaGuia" target="_blank" rel="noopener noreferrer">{{item.seccionGuia}} <span aria-hidden="true">↗</span></a>
+}
+</div>
+@if(item.titulo==='Límites de carrera'&&modeloConfiguracion()==='D10 Turbo Smart'){
+<div class="configuration-limit-resources">
+<div class="configuration-limit-links">
+<a href="https://support.centsys.co.za/portal/en/kb/articles/how-do-i-perform-a-limit-set-up-on-a-smart-sliding-gate-operator" target="_blank" rel="noopener noreferrer">Guía oficial: Limit Setup for a SMART Sliding Gate Operator <span aria-hidden="true">↗</span></a>
+<a href="manuales/manual-d10-turbo-smart.pdf" target="_blank" rel="noopener noreferrer">Abrir manual del D10 Turbo Smart (PDF) <span aria-hidden="true">↗</span></a>
+</div>
+<video controls playsinline preload="metadata" aria-label="Video de límites de carrera para D10 Turbo Smart">
+<source src="videos/limites-de-carrera.mp4" type="video/mp4">
+Su navegador no puede reproducir este video.
+</video>
+</div>
+}
+</div></li>
+}
+</ol>
+</article>
+<aside class="configuration-note">
+<strong>Importante</strong>
+<p>Las instrucciones pueden variar según el modelo y su versión. Confirme la etiqueta de su motor y siga el manual oficial; para la instalación y ajustes técnicos, recurra a personal calificado.</p>
+</aside>
+</section>
+</main>
+<footer class="site-footer configuration-footer">
+<div class="footer-identity"><strong class="footer-company">Corporación Ulate Céspedes</strong><span class="footer-product">TradenMotor · Versión <strong>2.0200.01</strong></span></div>
+<div class="footer-details"><span>Desarrollado por <strong>Juan Carlos Ulate Cardenal</strong></span><span>© 2026 · Costa Rica</span></div>
+</footer>
+} @else {
+<header id="inicio"><nav>
+<a class="logo" href="#inicio"><i></i>TradenMotor <small>2.00</small></a>
+<a class="link" href="#inicio">Inicio</a><a class="link" href="#servicios">Servicios</a><a class="link" href="#motores">Motores</a><a class="link" href="#pagos">Pagos</a><a class="link" href="#preguntas">Preguntas frecuentes</a>
+<button class="account-action" (click)="abrirCuenta(authPanel)">{{usuario()?.name || 'Ingresar'}}</button>
+<button (click)="abrir(0,panel)">Cotizar <span>↗</span></button>
+</nav></header>
+<main>
+<section class="hero"><div>
+<b>PORTONES AUTOMÁTICOS</b>
+<h1>Su portón, <br> a un <em>clic.</em></h1>
+<p>Instalación y reparación de motores para portones residenciales y comerciales en Costa Rica.</p>
+<button (click)="abrir(0,panel)">Solicitar cotización <span>↗</span></button>
+<a href="#servicios">Ver servicios ↓</a>
+</div></section>
+<section id="servicios"><b> SERVICIOS </b><h2>¿Qué necesita su portón?</h2>
+<div class="grid">
+@for(s of servicios; track s[0]; let i=$index){
+<button class="card" (click)="abrir(i,panel)">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="s[2]"/></svg><span>↗</span>
+<strong>{{s[0]}}</strong>{{s[1]}}</button>
+}
+</div></section>
+<section id="motores"><b>CATÁLOGO DE MOTORES</b><h2>Elija una marca y un tipo</h2>
+<p class="motor-intro">Seleccione el mecanismo que busca. En Centurion, elija el modelo de cremallera para abrir su página de configuración.</p>
+<div class="motor-grid">
+@for(marca of marcasMotores;track marca){
+<div class="motor-card-group">
+<article class="motor-card"><div class="motor-card-heading"><span class="motor-icon" aria-hidden="true">⚙</span><div><h3>{{marca}}</h3><span class="motor-card-label">Motores para portones</span></div></div>
+<div class="motor-options">
+@for(tipo of tiposMotores;track tipo.nombre){
+<button type="button" class="motor-type" [attr.aria-expanded]="marca==='Centurion'&&tipo.nombre==='Cremallera'?centurionModelosAbiertos():null" [attr.aria-controls]="marca==='Centurion'&&tipo.nombre==='Cremallera'?'centurion-model-card':null" (click)="marca==='Centurion'&&tipo.nombre==='Cremallera'?mostrarModelosCenturion():seleccionarMotor(marca,tipo.nombre,panel)">
+<span class="motor-type-main"><img [src]="tipo.imagen" alt="" loading="lazy" decoding="async"><span class="motor-type-copy"><strong>{{tipo.nombre}}</strong><small>{{tipo.descripcion}}</small></span></span><span aria-hidden="true">↗</span>
+</button>
+}
+</div></article>
+@if(marca==='Centurion'&&centurionModelosAbiertos()){
+<article id="centurion-model-card" class="centurion-model-card" aria-labelledby="centurion-model-title">
+<span class="centurion-model-label">CENTURION · CREMALLERA</span>
+<h3 id="centurion-model-title">Seleccione el modelo</h3>
+<p>Elija el modelo para consultar sus manuales, videos y configuración.</p>
+<label for="centurion-model">Modelo de motor</label>
+<select id="centurion-model" [value]="modeloCenturion()" (change)="seleccionarModeloCenturion($event)">
+<option value="">Seleccione un modelo</option>
+@for(modelo of modelosCenturion;track modelo){<option [value]="modelo">{{modelo}}</option>}
+</select>
+<button type="button" [disabled]="!modeloCenturion()" (click)="abrirConfiguracionMotor(modeloCenturion())">Configuración de motor <span aria-hidden="true">↗</span></button>
+</article>
+}
+</div>
+}
+</div></section>
+<section id="pagos" class="payment"><b>FORMAS DE PAGO</b><h2>Elija cómo pagar</h2>
+<div class="payment-methods"><div class="payment-card"><div><strong>6240-7941</strong><p>SINPE Móvil. Use el monto confirmado para su servicio.</p></div>
+<button (click)="abrir(0,panel)">Solicitar cotización <span>↗</span></button></div>
+<div class="payment-card"><div><strong>Tarjeta</strong><p>Después de confirmar su cotización, solicite un enlace seguro para pagar con Visa o Mastercard. La tarjeta se ingresa únicamente en el checkout hospedado de Tilopay.</p></div></div></div>
+<p class="payment-note">El aviso por SMS depende de su banco y de la configuración de SINPE Móvil. Este sitio no solicita ni almacena datos de tarjetas.</p>
+</section>
+<section id="preguntas"><h2>Preguntas frecuentes</h2>
+@for(faq of preguntasFrecuentes;track faq.pregunta){<details><summary>{{faq.pregunta}}</summary>{{faq.respuesta}}</details>}
+</section></main>
+<footer class="site-footer">
+<div class="footer-identity"><strong class="footer-company">Corporación Ulate Céspedes</strong><span class="footer-product">TradenMotor · Versión <strong>2.0200.01</strong></span></div>
+<div class="footer-details"><span>Desarrollado por <strong>Juan Carlos Ulate Cardenal</strong></span><span>© 2026 · Costa Rica</span></div>
+<a class="footer-toplink" href="#inicio">Volver arriba ↑</a>
+</footer>
+<button class="chat-launcher" (click)="alternarChat()" [attr.aria-expanded]="chatAbierto()" [attr.aria-controls]="chatAbierto() ? 'chat-widget' : null" [attr.aria-label]="chatAbierto() ? 'Cerrar asistente' : 'Abrir asistente virtual'">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5A7.5 7.5 0 0 1 10.5 4h2A7.5 7.5 0 0 1 20 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+<span>¿Necesita ayuda?</span>
+</button>
+@if(chatAbierto()){
+<section id="chat-widget" class="chat-window" role="dialog" aria-labelledby="chat-title">
+<header class="chat-header"><div class="chat-avatar" aria-hidden="true">TM</div><div><strong id="chat-title">Asistente TradenMotor</strong><small class="chat-status">Asistente virtual · Atención automatizada</small></div><button class="chat-close" (click)="alternarChat()" aria-label="Cerrar chat">×</button></header>
+<div class="chat-content" aria-live="polite">
+<div class="chat-welcome"><strong>Bienvenido a TradenMotor</strong><p>Puedo orientarle sobre nuestros servicios, motores, cotizaciones y formas de pago. Seleccione una consulta frecuente o escriba su pregunta.</p></div>
+@for(mensajeChat of mensajesChat();track $index){<div class="chat-message" [class.user-message]="mensajeChat.role==='user'">{{mensajeChat.text}}</div>}
+<div class="chat-suggestions"><span>Consultas frecuentes</span>
+@for(faq of preguntasFrecuentes;track faq.pregunta){<button type="button" (click)="preguntar(faq.pregunta)">{{faq.pregunta}}</button>}
+</div>
+</div>
+<form class="chat-form" (submit)="enviarPregunta($event,preguntaChat)">
+<label class="sr-only" for="chat-question">Escriba su pregunta</label>
+<input #preguntaChat id="chat-question" name="pregunta" placeholder="Escriba su pregunta..." autocomplete="off">
+<button type="submit" aria-label="Enviar pregunta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8-8-2zM11 13l5-5"/></svg></button>
+</form>
+<p class="chat-disclaimer">Respuestas automáticas basadas en nuestras preguntas frecuentes.</p>
+</section>
+}
+<dialog #panel><button class="close" aria-label="Cerrar" (click)="panel.close()">×</button>
+<h2>Solicitar cotización</h2>
+<form #f (submit)="preparar($event,f)" [hidden]="mensaje">
+<label>Servicio<select name="servicio">@for(s of servicios;track s[0];let i=$index){<option [selected]="i===seleccion">{{s[0]}}</option>}</select></label>
+<label>Tipo de portón<select name="tipo"><option>corredizo</option><option>abatible</option><option>de tipo por confirmar</option></select></label>
+<label>Marca de motor<select name="marca"><option value="">Por definir</option>@for(marca of marcasMotores;track marca){<option [value]="marca">{{marca}}</option>}</select></label>
+<label>Tipo de motor<select name="mecanismo"><option value="">Por definir</option>@for(tipo of tiposMotores;track tipo.nombre){<option [value]="tipo.nombre">{{tipo.nombre}}</option>}</select></label>
+<label>Modelo de motor<input name="modelo" autocomplete="off" placeholder="Opcional"></label>
+<label>Nombre completo<input name="nombre" autocomplete="name" placeholder="Opcional"></label>
+<label>Correo electrónico<input name="correo" type="email" autocomplete="email" placeholder="Opcional"></label>
+<label>Cantón<input name="zona" required pattern=".*\S.*" placeholder="Ej. Atenas"></label>
+<label>Detalles opcionales<textarea name="detalle" placeholder="Medidas o descripción del problema"></textarea></label>
+<button>Preparar mensaje →</button></form>
+@if(mensaje){<p>Copie la solicitud para enviarla por su cuenta.</p><textarea #texto readonly aria-label="Solicitud" rows="6" [value]="mensaje"></textarea>
+<button (click)="copiar(texto)">Copiar mensaje</button> <button class="edit" (click)="mensaje=''">Editar</button><p role="status">{{estado()}}</p>}
+</dialog>
+<dialog #authPanel class="auth-panel">
+<button class="close" aria-label="Cerrar" (click)="authPanel.close()">×</button>
+@if(usuario();as cuenta){
+<h2>Mi cuenta</h2><p>{{cuenta.name}}</p><p>{{cuenta.email}}</p>
+<button type="button" (click)="cerrarSesion(authPanel)">Cerrar sesión</button>
+<p class="auth-message" role="status">{{authMessage()}}</p>
+} @else {
+<h2>{{modoAuth()==='register'?'Crear cuenta':'Iniciar sesión'}}</h2>
+<p class="auth-help">Use su correo como usuario. La cuenta es opcional; al iniciar sesión sus datos se colocan en el cotizador.</p>
+<form #cuentaForm (submit)="enviarAuth($event,cuentaForm,authPanel)">
+@if(modoAuth()==='register'){
+<label>Nombre completo<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+}
+<label>Correo electrónico<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Contraseña<input name="password" type="password" [attr.autocomplete]="modoAuth()==='register'?'new-password':'current-password'" [attr.minlength]="modoAuth()==='register'?12:null" maxlength="128" required></label>
+@if(modoAuth()==='register'){
+<label>Confirmar contraseña<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+}
+<button type="submit">{{modoAuth()==='register'?'Crear cuenta':'Iniciar sesión'}}</button>
+</form>
+<button class="edit auth-switch" type="button" (click)="cambiarModoAuth(modoAuth()==='register'?'login':'register',cuentaForm)">
+{{modoAuth()==='register'?'Ya tengo cuenta':'Crear una cuenta nueva'}}
+</button>
+<p class="auth-message" role="alert">{{authMessage()}}</p>
+}
+</dialog>
+}

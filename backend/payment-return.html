@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estado del pago | TradenMotor</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f4f6f2;color:#15232a;font:16px/1.6 Arial,sans-serif}.panel{max-width:560px;padding:32px;background:white;border:1px solid #dfe5df;border-radius:18px;box-shadow:0 12px 40px #10201812}h1{font-size:28px}.status{padding:14px;border-radius:10px;background:#eff5e7}.small{color:#5d6b70;font-size:14px}
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>Estado de su pago</h1>
+    <p id="status" class="status" role="status" aria-live="polite">Verificando la transacción con Tilopay...</p>
+    <p id="order" class="small"></p>
+    <p class="small">No cierre esta página mientras verificamos. La respuesta de retorno por sí sola no confirma el pago.</p>
+  </main>
+  <script>
+    const statusText = document.querySelector('#status');
+    const orderText = document.querySelector('#order');
+    const reportedOrder = new URLSearchParams(location.search).get('order');
+
+    async function verifyPayment() {
+      if (!reportedOrder) {
+        statusText.textContent = 'No recibimos el número de orden. Contacte al negocio para verificar el pago.';
+        return;
+      }
+      orderText.textContent = `Orden: ${reportedOrder}`;
+      for (let attempt = 0; attempt < 10; attempt += 1) {
+        try {
+          const response = await fetch(`/api/payment-status?order=${encodeURIComponent(reportedOrder)}`, {
+            cache: 'no-store'
+          });
+          const data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.error || 'No se pudo verificar.');
+          }
+          if (data.status === 'paid') {
+            statusText.textContent = `Pago confirmado por Tilopay. Total: ₡${Number(data.amount).toLocaleString('es-CR', { minimumFractionDigits: 2 })}.`;
+            return;
+          }
+          if (data.status === 'test_approved') {
+            statusText.textContent = 'Pago aprobado en modo de prueba; no se realizó un cobro real.';
+            return;
+          }
+          if (data.status === 'declined') {
+            statusText.textContent = 'Tilopay no aprobó el pago. Contacte al negocio para recibir ayuda.';
+            return;
+          }
+          if (data.status === 'review') {
+            statusText.textContent = 'El pago requiere revisión. No vuelva a pagar; contacte al negocio.';
+            return;
+          }
+          statusText.textContent = 'Aún no aparece la transacción. Seguimos verificando...';
+        } catch {
+          statusText.textContent = 'No se pudo confirmar todavía. No considere el pago completado; contacte al negocio si el mensaje continúa.';
+          return;
+        }
+        await new Promise(resolve => setTimeout(resolve, 3000));
+      }
+      statusText.textContent = 'La verificación sigue pendiente. No vuelva a pagar; contacte al negocio para confirmar el estado.';
+    }
+
+    verifyPayment();
+  </script>
+</body>
+</html>
