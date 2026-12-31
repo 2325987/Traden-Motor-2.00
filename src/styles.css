@@ -4,7 +4,7 @@ nav,footer,.logo{display:flex;align-items:center;gap:32px}nav,footer{height:82px
 .logo{margin-right:auto;gap:7px;font-size:24px;letter-spacing:-1px;font-style:italic}
 small,em,b{color:var(--lime)}small{font-size:15px}i{width:35px;height:24px;background:repeating-linear-gradient(90deg,var(--lime) 0 8px,transparent 8px 12px);transform:skew(-22deg);margin-right:6px}
 button{cursor:pointer;background:var(--lime);font:bold 15px Arial;padding:15px 23px;border:0;border-radius:8px;color:#101d23}button:hover{background:#dcffa0}span{margin-left:15px;font-size:19px}
-.hero{background:linear-gradient(90deg,#071216f5, #06131db8 32%,transparent 80%),url('/porton.png') center 60%/cover;color:white;padding:clamp(72px,7vw,130px) var(--pad)}
+.hero{background:linear-gradient(90deg,#071216f5, #06131db8 32%,transparent 80%),url('../public/porton.png') center 60%/cover;color:white;padding:clamp(72px,7vw,130px) var(--pad)}
 b{font-size:12px;letter-spacing:2px;display:flex;align-items:center;gap:12px}b:before{content:"";width:36px;height:3px;background:var(--lime)}
 h1{font-size:clamp(66px,7.6vw,122px);letter-spacing:-.065em;line-height:.96;margin:30px 0}em{font-style:normal}.hero p{font-size:20px;line-height:1.5;max-width:470px;color:#edf1f3;margin-bottom:35px}.hero a{margin-left:30px}
 section:not(.hero){padding:64px var(--pad)}#servicios b{color:#405342}h2{font-size:clamp(32px,3.4vw,56px);letter-spacing:-.05em;margin:15px 0 32px}
@@ -21,7 +21,7 @@ dialog{border:0;border-radius:16px;padding:30px;width:min(94%,470px)}dialog::bac
 @keyframes chat-message-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes chat-status-pulse{0%,100%{box-shadow:0 0 0 3px #9df27b30}50%{box-shadow:0 0 0 5px #9df27b12}}
 @media(prefers-reduced-motion:reduce){.chat-launcher,.chat-window,.chat-welcome,.chat-message,.chat-status:before{animation:none}.chat-close,.chat-suggestions button,.chat-form button{transition:none}}
-@media(max-width:850px){.link{display:none}.grid,.payment-methods{grid-template-columns:1fr}.motor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.payment-card{align-items:flex-start;flex-direction:column}.hero{background-position:65% center;background-image:linear-gradient(90deg,#071216ee,#07121655),url('/porton.png')}nav{gap:6px}.logo{font-size:19px;gap:4px}i{width:21px;height:18px}small{font-size:12px}button{padding:14px;font-size:14px}nav span{display:none}.hero a{margin-left:12px;font-size:14px}.hero p{font-size:18px}footer{font-size:13px;gap:4px}}
+@media(max-width:850px){.link{display:none}.grid,.payment-methods{grid-template-columns:1fr}.motor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.payment-card{align-items:flex-start;flex-direction:column}.hero{background-position:65% center;background-image:linear-gradient(90deg,#071216ee,#07121655),url('../public/porton.png')}nav{gap:6px}.logo{font-size:19px;gap:4px}i{width:21px;height:18px}small{font-size:12px}button{padding:14px;font-size:14px}nav span{display:none}.hero a{margin-left:12px;font-size:14px}.hero p{font-size:18px}footer{font-size:13px;gap:4px}}
 @media(max-width:560px){.motor-grid{grid-template-columns:1fr}}
 section.chat-window{padding:0;border:1px solid #dfe6df;border-radius:16px}
 .chat-header{background:#102329;padding:16px 18px}
